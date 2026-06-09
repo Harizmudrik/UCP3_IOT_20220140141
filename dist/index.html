@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <title>Sensor Charts UCP3</title>
+    <style>body {
+  background-color: #f4f7f6;
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.chart-container {
+  background: #fff;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+  box-shadow: 0 4px 6px #0000001a;
+}
+</style>
+  </head>
+  <body>
+    <h1>Sensor Data Monitoring</h1>
+    <h3 style="text-align: center; color: #666">Location 1 vs Location 2</h3>
+    
+    <div class="chart-container">
+      <canvas id="temperatureChart"></canvas>
+    </div>
+    
+    <div class="chart-container">
+      <canvas id="humidityChart"></canvas>
+    </div>
+    
+    <div class="chart-container">
+      <canvas id="pressureChart"></canvas>
+    </div>
+
+    <script type="module" src="/UCP3.7290fbd3.js"></script>
+  
+
+</body></html>

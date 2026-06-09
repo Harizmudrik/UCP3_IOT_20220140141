@@ -1,378 +1,152 @@
-import Chart from 'chart.js/auto'
+import Chart from 'chart.js/auto';
+import data from './datasensortwoloc.json';
 
-new Chart(
-    document.getElementById('acquisitions'),
-    {
-    "year": "2023",
-    "datasensorreport": [
-    {
-      "institute": "University of Muhammadiyah Yogyakarta",
-      "faculty": "Engineering",
-      "major": "Information Technology",
-      "sensordata": [
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-1T10:15:30Z",
-          "temperature": 25.6,
-          "humidity": 60.2,
-          "pressure": 1013.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
+async function fetchAndRenderCharts() {
+  try {
+    // Extract sensordata array
+    const sensordata = data.datasensorreport[0].sensordata;
+    
+    // Separate data by sensor_id
+    const loc1Data = sensordata.filter(d => d.sensor_id === "1");
+    const loc2Data = sensordata.filter(d => d.sensor_id === "2");
+    
+    // Create labels for X-axis (using date format)
+    const labels = loc1Data.map(d => {
+        const date = new Date(d.timestamp);
+        return `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+    });
+
+    // 1. Temperature Chart
+    new Chart(
+      document.getElementById('temperatureChart'),
+      {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Location 1 (Sensor 1)',
+              data: loc1Data.map(d => d.temperature),
+              borderColor: 'rgba(255, 99, 132, 1)',
+              backgroundColor: 'rgba(255, 99, 132, 0.2)',
+              borderWidth: 2,
+              tension: 0.3,
+              fill: true
+            },
+            {
+              label: 'Location 2 (Sensor 2)',
+              data: loc2Data.map(d => d.temperature),
+              borderColor: 'rgba(54, 162, 235, 1)',
+              backgroundColor: 'rgba(54, 162, 235, 0.2)',
+              borderWidth: 2,
+              tension: 0.3,
+              fill: true
+            }
+          ]
         },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-2T10:15:30Z",
-          "temperature": 26.6,
-          "humidity": 61.2,
-          "pressure": 1014.7,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Temperature (°C)',
+              font: { size: 18 }
+            }
           },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-3T10:15:30Z",
-          "temperature": 27.6,
-          "humidity": 62.2,
-          "pressure": 1015.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-4T11:15:30Z",
-          "temperature": 28.6,
-          "humidity": 63.2,
-          "pressure": 1016.3,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-5T10:15:30Z",
-          "temperature": 29.6,
-          "humidity": 64.2,
-          "pressure": 1017.4,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-6T10:15:30Z",
-          "temperature": 30.6,
-          "humidity": 65.2,
-          "pressure": 1011.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-7T10:15:30Z",
-          "temperature": 25.8,
-          "humidity": 60.5,
-          "pressure": 1012.4,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-8T10:15:30Z",
-          "temperature": 26.9,
-          "humidity": 61.6,
-          "pressure": 1017.5,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-9T10:15:30Z",
-          "temperature": 27.8,
-          "humidity": 61.8,
-          "pressure": 1018.3,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-10T10:15:30Z",
-          "temperature": 29.6,
-          "humidity": 62.9,
-          "pressure": 1013.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-11T10:15:30Z",
-          "temperature": 25.3,
-          "humidity": 60.9,
-          "pressure": 1013.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-12T10:15:30Z",
-          "temperature": 29.8,
-          "humidity": 61.9,
-          "pressure": 1011.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-13T10:15:30Z",
-          "temperature": 29.8,
-          "humidity": 68.9,
-          "pressure": 1011.7,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-14T10:15:30Z",
-          "temperature": 26.8,
-          "humidity": 63.9,
-          "pressure": 1011.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-15T10:15:30Z",
-          "temperature": 24.8,
-          "humidity": 62.5,
-          "pressure": 1013.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-16T10:15:30Z",
-          "temperature": 26.8,
-          "humidity": 68.5,
-          "pressure": 1014.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-17T10:15:30Z",
-          "temperature": 29.8,
-          "humidity": 69.5,
-          "pressure": 1021.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-18T10:15:30Z",
-          "temperature": 26.9,
-          "humidity": 64.5,
-          "pressure": 1113.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-19T10:15:30Z",
-          "temperature": 26.9,
-          "humidity": 63.5,
-          "pressure": 1018.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-20T10:15:30Z",
-          "temperature": 28.9,
-          "humidity": 60.5,
-          "pressure": 1015.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-21T10:15:30Z",
-          "temperature": 28.3,
-          "humidity": 61.5,
-          "pressure": 1018.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-22T10:15:30Z",
-          "temperature": 30.3,
-          "humidity": 67.5,
-          "pressure": 1020.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-23T10:15:30Z",
-          "temperature": 35.3,
-          "humidity": 69.5,
-          "pressure": 1027.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-24T10:15:30Z",
-          "temperature": 36.6,
-          "humidity": 64.7,
-          "pressure": 1022.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-25T10:15:30Z",
-          "temperature": 36.6,
-          "humidity": 64.7,
-          "pressure": 1022.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-26T10:15:30Z",
-          "temperature": 35.6,
-          "humidity": 62.7,
-          "pressure": 1032.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-27T10:15:30Z",
-          "temperature": 37.6,
-          "humidity": 64.7,
-          "pressure": 1042.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-28T10:15:30Z",
-          "temperature": 30.6,
-          "humidity": 60.7,
-          "pressure": 1052.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-29T10:15:30Z",
-          "temperature": 29.6,
-          "humidity": 64.7,
-          "pressure": 1042.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
-        },
-        {
-          "sensor_id": "1",
-          "timestamp": "2023-05-30T10:15:30Z",
-          "temperature": 28.6,
-          "humidity": 62.7,
-          "pressure": 1035.2,
-          "location": {
-            "latitude": 37.7749,
-            "longitude": -120.4194
-          },
-          "status": "active"
+          scales: {
+            y: { beginAtZero: false }
+          }
         }
-      ]
-    }
-  ]
-        
+      }
+    );
+
+    // 2. Humidity Chart
+    new Chart(
+      document.getElementById('humidityChart'),
+      {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Location 1 (Sensor 1)',
+              data: loc1Data.map(d => d.humidity),
+              backgroundColor: 'rgba(75, 192, 192, 0.7)',
+              borderColor: 'rgba(75, 192, 192, 1)',
+              borderWidth: 1
+            },
+            {
+              label: 'Location 2 (Sensor 2)',
+              data: loc2Data.map(d => d.humidity),
+              backgroundColor: 'rgba(255, 159, 64, 0.7)',
+              borderColor: 'rgba(255, 159, 64, 1)',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Humidity (%)',
+              font: { size: 18 }
+            }
+          },
+          scales: {
+            y: { beginAtZero: false }
+          }
+        }
+      }
+    );
+
+    // 3. Pressure Chart
+    new Chart(
+      document.getElementById('pressureChart'),
+      {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Location 1 (Sensor 1)',
+              data: loc1Data.map(d => d.pressure),
+              borderColor: 'rgba(153, 102, 255, 1)',
+              backgroundColor: 'rgba(153, 102, 255, 0.2)',
+              borderWidth: 2,
+              tension: 0.4,
+              borderDash: [5, 5]
+            },
+            {
+              label: 'Location 2 (Sensor 2)',
+              data: loc2Data.map(d => d.pressure),
+              borderColor: 'rgba(255, 206, 86, 1)',
+              backgroundColor: 'rgba(255, 206, 86, 0.2)',
+              borderWidth: 2,
+              tension: 0.4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Pressure (hPa)',
+              font: { size: 18 }
+            }
+          },
+          scales: {
+            y: { beginAtZero: false }
+          }
+        }
+      }
+    );
+
+  } catch (error) {
+    console.error("Failed to fetch or process data:", error);
+    alert("Failed to load sensor data. Check console for details.");
+  }
 }
-);
+
+fetchAndRenderCharts();

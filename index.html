@@ -1,12 +1,46 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Chart.jse</title>
+    <meta charset="UTF-8">
+    <title>Sensor Charts UCP3</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7f6;
+        margin: 0;
+        padding: 20px;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+      .chart-container {
+        width: 80%;
+        max-width: 800px;
+        margin: 30px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+    </style>
   </head>
   <body>
+    <h1>Sensor Data Monitoring</h1>
+    <h3 style="text-align: center; color: #666;">Location 1 vs Location 2</h3>
+    
+    <div class="chart-container">
+      <canvas id="temperatureChart"></canvas>
+    </div>
+    
+    <div class="chart-container">
+      <canvas id="humidityChart"></canvas>
+    </div>
+    
+    <div class="chart-container">
+      <canvas id="pressureChart"></canvas>
+    </div>
 
-    <div style="width: 800px;"><canvas id="acquisitions"></canvas></div>
-
-    <script type=module src=./chartjs.js></script>
+    <script type="module" src="./chartjs.js"></script>
   </body>
 </html>
