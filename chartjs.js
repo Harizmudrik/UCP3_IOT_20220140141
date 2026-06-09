@@ -3,20 +3,20 @@ import data from './datasensortwoloc.json';
 
 async function fetchAndRenderCharts() {
   try {
-    // Extract sensordata array
+    
     const sensordata = data.datasensorreport[0].sensordata;
     
-    // Separate data by sensor_id
+    
     const loc1Data = sensordata.filter(d => d.sensor_id === "1");
     const loc2Data = sensordata.filter(d => d.sensor_id === "2");
     
-    // Create labels for X-axis (using date format)
+    
     const labels = loc1Data.map(d => {
         const date = new Date(d.timestamp);
         return `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
     });
 
-    // 1. Temperature Chart
+    
     new Chart(
       document.getElementById('temperatureChart'),
       {
@@ -60,7 +60,7 @@ async function fetchAndRenderCharts() {
       }
     );
 
-    // 2. Humidity Chart
+    
     new Chart(
       document.getElementById('humidityChart'),
       {
@@ -100,7 +100,7 @@ async function fetchAndRenderCharts() {
       }
     );
 
-    // 3. Pressure Chart
+    
     new Chart(
       document.getElementById('pressureChart'),
       {

@@ -1,10 +1,4 @@
-// modules are defined as an array
-// [ module function, map of requires ]
-//
-// map of requires is short require name -> numeric require
-//
-// anything defined in a previous bundle is accessed via the
-// orig method which is the require for previous bundles
+
 
 (function (
   modules,
@@ -16,8 +10,7 @@
   publicUrl,
   devServer
 ) {
-  /* eslint-disable no-undef */
-  var globalObject =
+    var globalObject =
     typeof globalThis !== 'undefined'
       ? globalThis
       : typeof self !== 'undefined'
@@ -27,16 +20,15 @@
       : typeof global !== 'undefined'
       ? global
       : {};
-  /* eslint-enable no-undef */
-
-  // Save the require from previous bundle to this closure if any
+  
+  
   var previousRequire =
     typeof globalObject[parcelRequireName] === 'function' &&
     globalObject[parcelRequireName];
 
   var importMap = previousRequire.i || {};
   var cache = previousRequire.cache || {};
-  // Do not use `require` to prevent Webpack from trying to bundle this call
+  
   var nodeRequire =
     typeof module !== 'undefined' &&
     typeof module.require === 'function' &&
@@ -48,9 +40,9 @@
         if (externals[name]) {
           return externals[name];
         }
-        // if we cannot find the module within our internal map or
-        // cache jump to the current global require ie. the last bundle
-        // that was added to the page.
+        
+        
+        
         var currentRequire =
           typeof globalObject[parcelRequireName] === 'function' &&
           globalObject[parcelRequireName];
@@ -58,15 +50,15 @@
           return currentRequire(name, true);
         }
 
-        // If there are other bundles on this page the require from the
-        // previous one is saved to 'previousRequire'. Repeat this as
-        // many times as there are bundles until the module is found or
-        // we exhaust the require chain.
+        
+        
+        
+        
         if (previousRequire) {
           return previousRequire(name, true);
         }
 
-        // Try the node require function if it exists.
+        
         if (nodeRequire && typeof name === 'string') {
           return nodeRequire(name);
         }
@@ -97,7 +89,7 @@
       if (res === false) {
         return {};
       }
-      // Synthesize a module to follow re-exports.
+      
       if (Array.isArray(res)) {
         var m = {__esModule: true};
         res.forEach(function (v) {
@@ -175,9 +167,9 @@
     ];
   };
 
-  // Only insert newRequire.load when it is actually used.
-  // The code in this file is linted against ES5, so dynamic import is not allowed.
-  // INSERT_LOAD_HERE
+  
+  
+  
 
   Object.defineProperty(newRequire, 'root', {
     get: function () {
@@ -192,15 +184,15 @@
   }
 
   if (mainEntry) {
-    // Expose entry point to Node, AMD or browser globals
-    // Based on https://github.com/ForbesLindesay/umd/blob/master/template.js
+    
+    
     var mainExports = newRequire(mainEntry);
 
-    // CommonJS
+    
     if (typeof exports === 'object' && typeof module !== 'undefined') {
       module.exports = mainExports;
 
-      // RequireJS
+      
     } else if (typeof define === 'function' && define.amd) {
       define(function () {
         return mainExports;
@@ -217,54 +209,7 @@ var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
 module.bundle.HMR_BUNDLE_ID = "eef7f14b7290fbd3";
 "use strict";
-/* global HMR_HOST, HMR_PORT, HMR_SERVER_PORT, HMR_ENV_HASH, HMR_SECURE, HMR_USE_SSE, chrome, browser, __parcel__import__, __parcel__importScripts__, ServiceWorkerGlobalScope */ /*::
-import type {
-  HMRAsset,
-  HMRMessage,
-} from '@parcel/reporter-dev-server/src/HMRServer.js';
-interface ParcelRequire {
-  (string): mixed;
-  cache: {|[string]: ParcelModule|};
-  hotData: {|[string]: mixed|};
-  Module: any;
-  parent: ?ParcelRequire;
-  isParcelRequire: true;
-  modules: {|[string]: [Function, {|[string]: string|}]|};
-  HMR_BUNDLE_ID: string;
-  root: ParcelRequire;
-}
-interface ParcelModule {
-  hot: {|
-    data: mixed,
-    accept(cb: (Function) => void): void,
-    dispose(cb: (mixed) => void): void,
-    // accept(deps: Array<string> | string, cb: (Function) => void): void,
-    // decline(): void,
-    _acceptCallbacks: Array<(Function) => void>,
-    _disposeCallbacks: Array<(mixed) => void>,
-  |};
-}
-interface ExtensionContext {
-  runtime: {|
-    reload(): void,
-    getURL(url: string): string;
-    getManifest(): {manifest_version: number, ...};
-  |};
-}
-declare var module: {bundle: ParcelRequire, ...};
-declare var HMR_HOST: string;
-declare var HMR_PORT: string;
-declare var HMR_SERVER_PORT: string;
-declare var HMR_ENV_HASH: string;
-declare var HMR_SECURE: boolean;
-declare var HMR_USE_SSE: boolean;
-declare var chrome: ExtensionContext;
-declare var browser: ExtensionContext;
-declare var __parcel__import__: (string) => Promise<void>;
-declare var __parcel__importScripts__: (string) => Promise<void>;
-declare var globalThis: typeof self;
-declare var ServiceWorkerGlobalScope: Object;
-*/ var OVERLAY_ID = '__parcel__error__overlay__';
+  var OVERLAY_ID = '__parcel__error__overlay__';
 var OldModule = module.bundle.Module;
 function Module(moduleName) {
     OldModule.call(this, moduleName);
@@ -283,20 +228,20 @@ function Module(moduleName) {
 }
 module.bundle.Module = Module;
 module.bundle.hotData = {};
-var checkedAssets /*: {|[string]: boolean|} */ , disposedAssets /*: {|[string]: boolean|} */ , assetsToDispose /*: Array<[ParcelRequire, string]> */ , assetsToAccept /*: Array<[ParcelRequire, string]> */ , bundleNotFound = false;
+var checkedAssets  , disposedAssets  , assetsToDispose  , assetsToAccept  , bundleNotFound = false;
 function getHostname() {
     return HMR_HOST || (typeof location !== 'undefined' && location.protocol.indexOf('http') === 0 ? location.hostname : 'localhost');
 }
 function getPort() {
     return HMR_PORT || (typeof location !== 'undefined' ? location.port : HMR_SERVER_PORT);
 }
-// eslint-disable-next-line no-redeclare
+
 let WebSocket = globalThis.WebSocket;
 if (!WebSocket && typeof module.bundle.root === 'function') try {
-    // eslint-disable-next-line no-global-assign
+    
     WebSocket = module.bundle.root('ws');
 } catch  {
-// ignore.
+
 }
 var hostname = getHostname();
 var port = getPort();
@@ -305,13 +250,13 @@ var protocol = HMR_SECURE || typeof location !== 'undefined' && location.protoco
     '127.0.0.1',
     '0.0.0.0'
 ].includes(hostname) ? 'wss' : 'ws';
-// eslint-disable-next-line no-redeclare
+
 var parent = module.bundle.parent;
 if (!parent || !parent.isParcelRequire) {
-    // Web extension context
+    
     var extCtx = typeof browser === 'undefined' ? typeof chrome === 'undefined' ? null : chrome : browser;
-    // Safari doesn't support sourceURL in error stacks.
-    // eval may also be disabled via CSP, so do a quick check.
+    
+    
     var supportsSourceURL = false;
     try {
         (0, eval)('throw new Error("test"); //# sourceURL=test.js');
@@ -321,8 +266,8 @@ if (!parent || !parent.isParcelRequire) {
     var ws;
     if (HMR_USE_SSE) ws = new EventSource('/__parcel_hmr');
     else try {
-        // If we're running in the dev server's node runner, listen for messages on the parent port.
-        let { workerData, parentPort } = module.bundle.root('node:worker_threads') /*: any*/ ;
+        
+        let { workerData, parentPort } = module.bundle.root('node:worker_threads')  ;
         if (workerData !== null && workerData !== void 0 && workerData.__parcel) {
             parentPort.on('message', async (message)=>{
                 try {
@@ -332,7 +277,7 @@ if (!parent || !parent.isParcelRequire) {
                     parentPort.postMessage('restart');
                 }
             });
-            // After the bundle has finished running, notify the dev server that the HMR update is complete.
+            
             queueMicrotask(()=>parentPort.postMessage('ready'));
         }
     } catch  {
@@ -344,9 +289,9 @@ if (!parent || !parent.isParcelRequire) {
         }
     }
     if (ws) {
-        // $FlowFixMe
-        ws.onmessage = async function(event /*: {data: string, ...} */ ) {
-            var data /*: HMRMessage */  = JSON.parse(event.data);
+        
+        ws.onmessage = async function(event  ) {
+            var data   = JSON.parse(event.data);
             await handleMessage(data);
         };
         if (ws instanceof WebSocket) {
@@ -359,36 +304,36 @@ if (!parent || !parent.isParcelRequire) {
         }
     }
 }
-async function handleMessage(data /*: HMRMessage */ ) {
-    checkedAssets = {} /*: {|[string]: boolean|} */ ;
-    disposedAssets = {} /*: {|[string]: boolean|} */ ;
+async function handleMessage(data  ) {
+    checkedAssets = {}  ;
+    disposedAssets = {}  ;
     assetsToAccept = [];
     assetsToDispose = [];
     bundleNotFound = false;
     if (data.type === 'reload') fullReload();
     else if (data.type === 'update') {
-        // Remove error overlay if there is one
+        
         if (typeof document !== 'undefined') removeErrorOverlay();
         let assets = data.assets;
-        // Handle HMR Update
+        
         let handled = assets.every((asset)=>{
             return asset.type === 'css' || asset.type === 'js' && hmrAcceptCheck(module.bundle.root, asset.id, asset.depsByBundle);
         });
-        // Dispatch a custom event in case a bundle was not found. This might mean
-        // an asset on the server changed and we should reload the page. This event
-        // gives the client an opportunity to refresh without losing state
-        // (e.g. via React Server Components). If e.preventDefault() is not called,
-        // we will trigger a full page reload.
+        
+        
+        
+        
+        
         if (handled && bundleNotFound && assets.some((a)=>a.envHash !== HMR_ENV_HASH) && typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') handled = !window.dispatchEvent(new CustomEvent('parcelhmrreload', {
             cancelable: true
         }));
         if (handled) {
             console.clear();
-            // Dispatch custom event so other runtimes (e.g React Refresh) are aware.
+            
             if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') window.dispatchEvent(new CustomEvent('parcelhmraccept'));
             await hmrApplyUpdates(assets);
             hmrDisposeQueue();
-            // Run accept callbacks. This will also re-execute other disposed assets in topological order.
+            
             let processedAssets = {};
             for(let i = 0; i < assetsToAccept.length; i++){
                 let id = assetsToAccept[i][1];
@@ -400,16 +345,16 @@ async function handleMessage(data /*: HMRMessage */ ) {
         } else fullReload();
     }
     if (data.type === 'error') {
-        // Log parcel errors to console
+        
         for (let ansiDiagnostic of data.diagnostics.ansi){
             let stack = ansiDiagnostic.codeframe ? ansiDiagnostic.codeframe : ansiDiagnostic.stack;
             console.error("\uD83D\uDEA8 [parcel]: " + ansiDiagnostic.message + '\n' + stack + '\n\n' + ansiDiagnostic.hints.join('\n'));
         }
         if (typeof document !== 'undefined') {
-            // Render the fancy html overlay
+            
             removeErrorOverlay();
             var overlay = createErrorOverlay(data.diagnostics.html);
-            // $FlowFixMe
+            
             document.body.appendChild(overlay);
         }
     }
@@ -452,13 +397,13 @@ function fullReload() {
     if (typeof location !== 'undefined' && 'reload' in location) location.reload();
     else if (typeof extCtx !== 'undefined' && extCtx && extCtx.runtime && extCtx.runtime.reload) extCtx.runtime.reload();
     else try {
-        let { workerData, parentPort } = module.bundle.root('node:worker_threads') /*: any*/ ;
+        let { workerData, parentPort } = module.bundle.root('node:worker_threads')  ;
         if (workerData !== null && workerData !== void 0 && workerData.__parcel) parentPort.postMessage('restart');
     } catch (err) {
         console.error("[parcel] \u26A0\uFE0F An HMR update was not accepted. Please restart the process.");
     }
 }
-function getParents(bundle, id) /*: Array<[ParcelRequire, string]> */ {
+function getParents(bundle, id)  {
     var modules = bundle.modules;
     if (!modules) return [];
     var parents = [];
@@ -478,12 +423,12 @@ function updateLink(link) {
     if (!href) return;
     var newLink = link.cloneNode();
     newLink.onload = function() {
-        if (link.parentNode !== null) // $FlowFixMe
+        if (link.parentNode !== null) 
         link.parentNode.removeChild(link);
     };
-    newLink.setAttribute('href', // $FlowFixMe
+    newLink.setAttribute('href', 
     href.split('?')[0] + '?' + Date.now());
-    // $FlowFixMe
+    
     link.parentNode.insertBefore(newLink, link.nextSibling);
 }
 var cssTimeout = null;
@@ -492,8 +437,8 @@ function reloadCSS() {
     cssTimeout = setTimeout(function() {
         var links = document.querySelectorAll('link[rel="stylesheet"]');
         for(var i = 0; i < links.length; i++){
-            // $FlowFixMe[incompatible-type]
-            var href /*: string */  = links[i].getAttribute('href');
+            
+            var href   = links[i].getAttribute('href');
             var hostname = getHostname();
             var servedFromHMRServer = hostname === 'localhost' ? new RegExp('^(https?:\\/\\/(0.0.0.0|127.0.0.1)|localhost):' + getPort()).test(href) : href.indexOf(hostname + ':' + getPort());
             var absolute = /^https?:\/\//i.test(href) && href.indexOf(location.origin) !== 0 && !servedFromHMRServer;
@@ -515,7 +460,7 @@ function hmrDownload(asset) {
                 (_document$head = document.head) === null || _document$head === void 0 || _document$head.appendChild(script);
             });
         } else if (typeof importScripts === 'function') {
-            // Worker scripts
+            
             if (asset.outputFormat === 'esmodule') return import(asset.url + '?t=' + Date.now());
             else return new Promise((resolve, reject)=>{
                 try {
@@ -532,17 +477,17 @@ async function hmrApplyUpdates(assets) {
     global.parcelHotUpdate = Object.create(null);
     let scriptsToRemove;
     try {
-        // If sourceURL comments aren't supported in eval, we need to load
-        // the update from the dev server over HTTP so that stack traces
-        // are correct in errors/logs. This is much slower than eval, so
-        // we only do it if needed (currently just Safari).
-        // https://bugs.webkit.org/show_bug.cgi?id=137297
-        // This path is also taken if a CSP disallows eval.
+        
+        
+        
+        
+        
+        
         if (!supportsSourceURL) {
             let promises = assets.map((asset)=>{
                 var _hmrDownload;
                 return (_hmrDownload = hmrDownload(asset)) === null || _hmrDownload === void 0 ? void 0 : _hmrDownload.catch((err)=>{
-                    // Web extension fix
+                    
                     if (extCtx && extCtx.runtime && extCtx.runtime.getManifest().manifest_version == 3 && typeof ServiceWorkerGlobalScope != 'undefined' && global instanceof ServiceWorkerGlobalScope) {
                         extCtx.runtime.reload();
                         return;
@@ -565,7 +510,7 @@ async function hmrApplyUpdates(assets) {
         });
     }
 }
-function hmrApply(bundle /*: ParcelRequire */ , asset /*:  HMRAsset */ ) {
+function hmrApply(bundle  , asset  ) {
     var modules = bundle.modules;
     if (!modules) return;
     if (asset.type === 'css') reloadCSS();
@@ -573,8 +518,8 @@ function hmrApply(bundle /*: ParcelRequire */ , asset /*:  HMRAsset */ ) {
         let deps = asset.depsByBundle[bundle.HMR_BUNDLE_ID];
         if (deps) {
             if (modules[asset.id]) {
-                // Remove dependencies that are removed and will become orphaned.
-                // This is necessary so that if the asset is added back again, the cache is gone, and we prevent a full page reload.
+                
+                
                 let oldDeps = modules[asset.id][1];
                 for(let dep in oldDeps)if (!deps[dep] || deps[dep] !== oldDeps[dep]) {
                     let id = oldDeps[dep];
@@ -582,18 +527,18 @@ function hmrApply(bundle /*: ParcelRequire */ , asset /*:  HMRAsset */ ) {
                     if (parents.length === 1) hmrDelete(module.bundle.root, id);
                 }
             }
-            if (supportsSourceURL) // Global eval. We would use `new Function` here but browser
-            // support for source maps is better with eval.
+            if (supportsSourceURL) 
+            
             (0, eval)(asset.output);
-            // $FlowFixMe
+            
             let fn = global.parcelHotUpdate[asset.id];
             modules[asset.id] = [
                 fn,
                 deps
             ];
         }
-        // Always traverse to the parent bundle, even if we already replaced the asset in this bundle.
-        // This is required in case modules are duplicated. We need to ensure all instances have the updated code.
+        
+        
         if (bundle.parent) hmrApply(bundle.parent, asset);
     }
 }
@@ -601,38 +546,38 @@ function hmrDelete(bundle, id) {
     let modules = bundle.modules;
     if (!modules) return;
     if (modules[id]) {
-        // Collect dependencies that will become orphaned when this module is deleted.
+        
         let deps = modules[id][1];
         let orphans = [];
         for(let dep in deps){
             let parents = getParents(module.bundle.root, deps[dep]);
             if (parents.length === 1) orphans.push(deps[dep]);
         }
-        // Delete the module. This must be done before deleting dependencies in case of circular dependencies.
+        
         delete modules[id];
         delete bundle.cache[id];
-        // Now delete the orphans.
+        
         orphans.forEach((id)=>{
             hmrDelete(module.bundle.root, id);
         });
     } else if (bundle.parent) hmrDelete(bundle.parent, id);
 }
-function hmrAcceptCheck(bundle /*: ParcelRequire */ , id /*: string */ , depsByBundle /*: ?{ [string]: { [string]: string } }*/ ) {
+function hmrAcceptCheck(bundle  , id  , depsByBundle  ) {
     checkedAssets = {};
     if (hmrAcceptCheckOne(bundle, id, depsByBundle)) return true;
-    // Traverse parents breadth first. All possible ancestries must accept the HMR update, or we'll reload.
+    
     let parents = getParents(module.bundle.root, id);
     let accepted = false;
     while(parents.length > 0){
         let v = parents.shift();
         let a = hmrAcceptCheckOne(v[0], v[1], null);
-        if (a) // If this parent accepts, stop traversing upward, but still consider siblings.
+        if (a) 
         accepted = true;
         else if (a !== null) {
-            // Otherwise, queue the parents in the next level upward.
+            
             let p = getParents(module.bundle.root, v[1]);
             if (p.length === 0) {
-                // If there are no parents, then we've reached an entry without accepting. Reload.
+                
                 accepted = false;
                 break;
             }
@@ -641,12 +586,12 @@ function hmrAcceptCheck(bundle /*: ParcelRequire */ , id /*: string */ , depsByB
     }
     return accepted;
 }
-function hmrAcceptCheckOne(bundle /*: ParcelRequire */ , id /*: string */ , depsByBundle /*: ?{ [string]: { [string]: string } }*/ ) {
+function hmrAcceptCheckOne(bundle  , id  , depsByBundle  ) {
     var modules = bundle.modules;
     if (!modules) return;
     if (depsByBundle && !depsByBundle[bundle.HMR_BUNDLE_ID]) {
-        // If we reached the root bundle without finding where the asset should go,
-        // there's nothing to do. Mark as "accepted" so we don't reload the page.
+        
+        
         if (!bundle.parent) {
             bundleNotFound = true;
             return true;
@@ -671,7 +616,7 @@ function hmrAcceptCheckOne(bundle /*: ParcelRequire */ , id /*: string */ , deps
     return false;
 }
 function hmrDisposeQueue() {
-    // Dispose all old assets.
+    
     for(let i = 0; i < assetsToDispose.length; i++){
         let id = assetsToDispose[i][1];
         if (!disposedAssets[id]) {
@@ -681,7 +626,7 @@ function hmrDisposeQueue() {
     }
     assetsToDispose = [];
 }
-function hmrDispose(bundle /*: ParcelRequire */ , id /*: string */ ) {
+function hmrDispose(bundle  , id  ) {
     var cached = bundle.cache[id];
     bundle.hotData[id] = {};
     if (cached && cached.hot) cached.hot.data = bundle.hotData[id];
@@ -690,10 +635,10 @@ function hmrDispose(bundle /*: ParcelRequire */ , id /*: string */ ) {
     });
     delete bundle.cache[id];
 }
-function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
-    // Execute the module.
+function hmrAccept(bundle  , id  ) {
+    
     bundle(id);
-    // Run the accept callbacks in the new version of the module.
+    
     var cached = bundle.cache[id];
     if (cached && cached.hot && cached.hot._acceptCallbacks.length) {
         let assetsToAlsoAccept = [];
@@ -721,17 +666,17 @@ var _datasensortwolocJson = require("./datasensortwoloc.json");
 var _datasensortwolocJsonDefault = parcelHelpers.interopDefault(_datasensortwolocJson);
 async function fetchAndRenderCharts() {
     try {
-        // Extract sensordata array
+        
         const sensordata = (0, _datasensortwolocJsonDefault.default).datasensorreport[0].sensordata;
-        // Separate data by sensor_id
+        
         const loc1Data = sensordata.filter((d)=>d.sensor_id === "1");
         const loc2Data = sensordata.filter((d)=>d.sensor_id === "2");
-        // Create labels for X-axis (using date format)
+        
         const labels = loc1Data.map((d)=>{
             const date = new Date(d.timestamp);
             return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
         });
-        // 1. Temperature Chart
+        
         new (0, _autoDefault.default)(document.getElementById('temperatureChart'), {
             type: 'line',
             data: {
@@ -775,7 +720,7 @@ async function fetchAndRenderCharts() {
                 }
             }
         });
-        // 2. Humidity Chart
+        
         new (0, _autoDefault.default)(document.getElementById('humidityChart'), {
             type: 'bar',
             data: {
@@ -815,7 +760,7 @@ async function fetchAndRenderCharts() {
                 }
             }
         });
-        // 3. Pressure Chart
+        
         new (0, _autoDefault.default)(document.getElementById('pressureChart'), {
             type: 'line',
             data: {
@@ -877,12 +822,7 @@ parcelHelpers.exportAll(_chartJs, exports);
 exports.default = (0, _chartJs.Chart);
 
 },{"../dist/chart.js":"6U2cz","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"6U2cz":[function(require,module,exports,__globalThis) {
-/*!
- * Chart.js v4.5.1
- * https://www.chartjs.org
- * (c) 2025 Chart.js Contributors
- * Released under the MIT License
- */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Animation", ()=>Animation);
 parcelHelpers.export(exports, "Animations", ()=>Animations);
@@ -1046,7 +986,7 @@ class Animator {
         return this._charts.delete(chart);
     }
 }
-var animator = /* #__PURE__ */ new Animator();
+var animator =  new Animator();
 const transparent = 'transparent';
 const interpolators = {
     boolean (from, to, factor) {
@@ -3231,7 +3171,7 @@ class ScatterController extends DatasetController {
         return Math.max(border, firstPoint, lastPoint) / 2;
     }
 }
-var controllers = /*#__PURE__*/ Object.freeze({
+var controllers =  Object.freeze({
     __proto__: null,
     BarController: BarController,
     BubbleController: BubbleController,
@@ -3242,36 +3182,18 @@ var controllers = /*#__PURE__*/ Object.freeze({
     RadarController: RadarController,
     ScatterController: ScatterController
 });
-/**
- * @namespace Chart._adapters
- * @since 2.8.0
- * @private
- */ function abstract() {
+ function abstract() {
     throw new Error('This method is not implemented: Check that a complete date adapter is provided.');
 }
-/**
- * Date adapter (current used by the time scale)
- * @namespace Chart._adapters._date
- * @memberof Chart._adapters
- * @private
- */ class DateAdapterBase {
-    /**
-   * Override default date adapter methods.
-   * Accepts type parameter to define options type.
-   * @example
-   * Chart._adapters._date.override<{myAdapterOption: string}>({
-   *   init() {
-   *     console.log(this.options.myAdapterOption);
-   *   }
-   * })
-   */ static override(members) {
+ class DateAdapterBase {
+     static override(members) {
         Object.assign(DateAdapterBase.prototype, members);
     }
     options;
     constructor(options){
         this.options = options || {};
     }
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    
     init() {}
     formats() {
         return abstract();
@@ -4073,7 +3995,7 @@ class Element {
     }
     getProps(props, final) {
         const anims = this.$animations;
-        if (!final || !anims) // let's not create an object, if not needed
+        if (!final || !anims) 
         return this;
         const ret = {};
         props.forEach((prop)=>{
@@ -5471,7 +5393,7 @@ class Registry {
         return item;
     }
 }
-var registry = /* #__PURE__ */ new Registry();
+var registry =  new Registry();
 class PluginService {
     constructor(){
         this._init = undefined;
@@ -6676,8 +6598,8 @@ function clipSelf(ctx, element, endAngle) {
 function clipArc(ctx, element, endAngle) {
     const { startAngle, pixelMargin, x, y, outerRadius, innerRadius } = element;
     let angleMargin = pixelMargin / outerRadius;
-    // Draw an inner border by clipping the arc and drawing a double-width border
-    // Enlarge the clipping arc by 0.33 pixels to eliminate glitches between borders
+    
+    
     ctx.beginPath();
     ctx.arc(x, y, outerRadius, startAngle - angleMargin, endAngle + angleMargin);
     if (innerRadius > pixelMargin) {
@@ -6695,19 +6617,17 @@ function toRadiusCorners(value) {
         'innerEnd'
     ]);
 }
-/**
- * Parse border radius from the provided options
- */ function parseBorderRadius$1(arc, innerRadius, outerRadius, angleDelta) {
+ function parseBorderRadius$1(arc, innerRadius, outerRadius, angleDelta) {
     const o = toRadiusCorners(arc.options.borderRadius);
     const halfThickness = (outerRadius - innerRadius) / 2;
     const innerLimit = Math.min(halfThickness, angleDelta * innerRadius / 2);
-    // Outer limits are complicated. We want to compute the available angular distance at
-    // a radius of outerRadius - borderRadius because for small angular distances, this term limits.
-    // We compute at r = outerRadius - borderRadius because this circle defines the center of the border corners.
-    //
-    // If the borderRadius is large, that value can become negative.
-    // This causes the outer borders to lose their radius entirely, which is rather unexpected. To solve that, if borderRadius > outerRadius
-    // we know that the thickness term will dominate and compute the limits at that point
+    
+    
+    
+    
+    
+    
+    
     const computeOuterLimit = (val)=>{
         const outerArcLimit = (outerRadius - Math.min(halfThickness, val)) * angleDelta / 2;
         return (0, _helpersDatasetJs.S)(val, 0, Math.min(halfThickness, outerArcLimit));
@@ -6719,37 +6639,22 @@ function toRadiusCorners(value) {
         innerEnd: (0, _helpersDatasetJs.S)(o.innerEnd, 0, innerLimit)
     };
 }
-/**
- * Convert (r, 𝜃) to (x, y)
- */ function rThetaToXY(r, theta, x, y) {
+ function rThetaToXY(r, theta, x, y) {
     return {
         x: x + r * Math.cos(theta),
         y: y + r * Math.sin(theta)
     };
 }
-/**
- * Path the arc, respecting border radius by separating into left and right halves.
- *
- *   Start      End
- *
- *    1--->a--->2    Outer
- *   /           \
- *   8           3
- *   |           |
- *   |           |
- *   7           4
- *   \           /
- *    6<---b<---5    Inner
- */ function pathArc(ctx, element, offset, spacing, end, circular) {
+ function pathArc(ctx, element, offset, spacing, end, circular) {
     const { x, y, startAngle: start, pixelMargin, innerRadius: innerR } = element;
     const outerRadius = Math.max(element.outerRadius + spacing + offset - pixelMargin, 0);
     const innerRadius = innerR > 0 ? innerR + spacing + offset + pixelMargin : 0;
     let spacingOffset = 0;
     const alpha = end - start;
     if (spacing) {
-        // When spacing is present, it is the same for all items
-        // So we adjust the start and end angle of the arc such that
-        // the distance is the same as it would be without the spacing
+        
+        
+        
         const noSpacingInnerRadius = innerR > 0 ? innerR - spacing : 0;
         const noSpacingOuterRadius = outerRadius > 0 ? outerRadius - spacing : 0;
         const avNogSpacingRadius = (noSpacingInnerRadius + noSpacingOuterRadius) / 2;
@@ -6771,36 +6676,36 @@ function toRadiusCorners(value) {
     const innerEndAdjustedAngle = endAngle - innerEnd / innerEndAdjustedRadius;
     ctx.beginPath();
     if (circular) {
-        // The first arc segments from point 1 to point a to point 2
+        
         const outerMidAdjustedAngle = (outerStartAdjustedAngle + outerEndAdjustedAngle) / 2;
         ctx.arc(x, y, outerRadius, outerStartAdjustedAngle, outerMidAdjustedAngle);
         ctx.arc(x, y, outerRadius, outerMidAdjustedAngle, outerEndAdjustedAngle);
-        // The corner segment from point 2 to point 3
+        
         if (outerEnd > 0) {
             const pCenter = rThetaToXY(outerEndAdjustedRadius, outerEndAdjustedAngle, x, y);
             ctx.arc(pCenter.x, pCenter.y, outerEnd, outerEndAdjustedAngle, endAngle + (0, _helpersDatasetJs.H));
         }
-        // The line from point 3 to point 4
+        
         const p4 = rThetaToXY(innerEndAdjustedRadius, endAngle, x, y);
         ctx.lineTo(p4.x, p4.y);
-        // The corner segment from point 4 to point 5
+        
         if (innerEnd > 0) {
             const pCenter = rThetaToXY(innerEndAdjustedRadius, innerEndAdjustedAngle, x, y);
             ctx.arc(pCenter.x, pCenter.y, innerEnd, endAngle + (0, _helpersDatasetJs.H), innerEndAdjustedAngle + Math.PI);
         }
-        // The inner arc from point 5 to point b to point 6
+        
         const innerMidAdjustedAngle = (endAngle - innerEnd / innerRadius + (startAngle + innerStart / innerRadius)) / 2;
         ctx.arc(x, y, innerRadius, endAngle - innerEnd / innerRadius, innerMidAdjustedAngle, true);
         ctx.arc(x, y, innerRadius, innerMidAdjustedAngle, startAngle + innerStart / innerRadius, true);
-        // The corner segment from point 6 to point 7
+        
         if (innerStart > 0) {
             const pCenter = rThetaToXY(innerStartAdjustedRadius, innerStartAdjustedAngle, x, y);
             ctx.arc(pCenter.x, pCenter.y, innerStart, innerStartAdjustedAngle + Math.PI, startAngle - (0, _helpersDatasetJs.H));
         }
-        // The line from point 7 to point 8
+        
         const p8 = rThetaToXY(outerStartAdjustedRadius, startAngle, x, y);
         ctx.lineTo(p8.x, p8.y);
-        // The corner segment from point 8 to point 1
+        
         if (outerStart > 0) {
             const pCenter = rThetaToXY(outerStartAdjustedRadius, outerStartAdjustedAngle, x, y);
             ctx.arc(pCenter.x, pCenter.y, outerStart, startAngle - (0, _helpersDatasetJs.H), outerStartAdjustedAngle);
@@ -7228,9 +7133,7 @@ class PointElement extends Element {
     parsed;
     skip;
     stop;
-    /**
-   * @type {any}
-   */ static defaults = {
+     static defaults = {
         borderWidth: 1,
         hitRadius: 1,
         hoverBorderWidth: 1,
@@ -7239,9 +7142,7 @@ class PointElement extends Element {
         radius: 3,
         rotation: 0
     };
-    /**
-   * @type {any}
-   */ static defaultRoutes = {
+     static defaultRoutes = {
         backgroundColor: 'backgroundColor',
         borderColor: 'borderColor'
     };
@@ -7294,7 +7195,7 @@ class PointElement extends Element {
     }
     getRange() {
         const options = this.options || {};
-        // @ts-expect-error Fallbacks should never be hit in practice
+        
         return options.radius + options.hitRadius;
     }
 }
@@ -7478,7 +7379,7 @@ class BarElement extends Element {
         return axis === 'x' ? this.width / 2 : this.height / 2;
     }
 }
-var elements = /*#__PURE__*/ Object.freeze({
+var elements =  Object.freeze({
     __proto__: null,
     ArcElement: ArcElement,
     BarElement: BarElement,
@@ -7492,10 +7393,10 @@ const BORDER_COLORS = [
     'rgb(255, 205, 86)',
     'rgb(75, 192, 192)',
     'rgb(153, 102, 255)',
-    'rgb(201, 203, 207)' // grey
+    'rgb(201, 203, 207)' 
 ];
-// Border colors with 50% transparency
-const BACKGROUND_COLORS = /* #__PURE__ */ BORDER_COLORS.map((color)=>color.replace('rgb(', 'rgba(').replace(')', ', 0.5)'));
+
+const BACKGROUND_COLORS =  BORDER_COLORS.map((color)=>color.replace('rgb(', 'rgba(').replace(')', ', 0.5)'));
 function getBorderColor(i) {
     return BORDER_COLORS[i % BORDER_COLORS.length];
 }
@@ -9836,7 +9737,7 @@ var plugin_tooltip = {
         'interaction'
     ]
 };
-var plugins = /*#__PURE__*/ Object.freeze({
+var plugins =  Object.freeze({
     __proto__: null,
     Colors: plugin_colors,
     Decimation: plugin_decimation,
@@ -10801,7 +10702,7 @@ const INTERVALS = {
         size: 3.154e10
     }
 };
-const UNITS = /* #__PURE__ */ Object.keys(INTERVALS);
+const UNITS =  Object.keys(INTERVALS);
 function sorter(a, b) {
     return a - b;
 }
@@ -11207,7 +11108,7 @@ class TimeSeriesScale extends TimeScale {
         return interpolate(this._table, decimal * this._tableRange + this._minPos, true);
     }
 }
-var scales = /*#__PURE__*/ Object.freeze({
+var scales =  Object.freeze({
     __proto__: null,
     CategoryScale: CategoryScale,
     LinearScale: LinearScale,
@@ -11224,12 +11125,7 @@ const registerables = [
 ];
 
 },{"./chunks/helpers.dataset.js":"jgtl4","@kurkle/color":"jkZGG","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jgtl4":[function(require,module,exports,__globalThis) {
-/*!
- * Chart.js v4.5.1
- * https://www.chartjs.org
- * (c) 2025 Chart.js Contributors
- * Released under the MIT License
- */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "$", ()=>unclipArea);
 parcelHelpers.export(exports, "A", ()=>_rlookupByKey);
@@ -11358,71 +11254,36 @@ parcelHelpers.export(exports, "x", ()=>isNumber);
 parcelHelpers.export(exports, "y", ()=>_parseObjectDataRadialScale);
 parcelHelpers.export(exports, "z", ()=>getRelativePosition);
 var _color = require("@kurkle/color");
-/**
- * @namespace Chart.helpers
- */ /**
- * An empty function that can be used, for example, for optional callback.
- */ function noop() {
-/* noop */ }
-/**
- * Returns a unique id, sequentially generated from a global variable.
- */ const uid = (()=>{
+  function noop() {
+ }
+ const uid = (()=>{
     let id = 0;
     return ()=>id++;
 })();
-/**
- * Returns true if `value` is neither null nor undefined, else returns false.
- * @param value - The value to test.
- * @since 2.7.0
- */ function isNullOrUndef(value) {
+ function isNullOrUndef(value) {
     return value === null || value === undefined;
 }
-/**
- * Returns true if `value` is an array (including typed arrays), else returns false.
- * @param value - The value to test.
- * @function
- */ function isArray(value) {
+ function isArray(value) {
     if (Array.isArray && Array.isArray(value)) return true;
     const type = Object.prototype.toString.call(value);
     if (type.slice(0, 7) === '[object' && type.slice(-6) === 'Array]') return true;
     return false;
 }
-/**
- * Returns true if `value` is an object (excluding null), else returns false.
- * @param value - The value to test.
- * @since 2.7.0
- */ function isObject(value) {
+ function isObject(value) {
     return value !== null && Object.prototype.toString.call(value) === '[object Object]';
 }
-/**
- * Returns true if `value` is a finite number, else returns false
- * @param value  - The value to test.
- */ function isNumberFinite(value) {
+ function isNumberFinite(value) {
     return (typeof value === 'number' || value instanceof Number) && isFinite(+value);
 }
-/**
- * Returns `value` if finite, else returns `defaultValue`.
- * @param value - The value to return if defined.
- * @param defaultValue - The value to return if `value` is not finite.
- */ function finiteOrDefault(value, defaultValue) {
+ function finiteOrDefault(value, defaultValue) {
     return isNumberFinite(value) ? value : defaultValue;
 }
-/**
- * Returns `value` if defined, else returns `defaultValue`.
- * @param value - The value to return if defined.
- * @param defaultValue - The value to return if `value` is undefined.
- */ function valueOrDefault(value, defaultValue) {
+ function valueOrDefault(value, defaultValue) {
     return typeof value === 'undefined' ? defaultValue : value;
 }
 const toPercentage = (value, dimension)=>typeof value === 'string' && value.endsWith('%') ? parseFloat(value) / 100 : +value / dimension;
 const toDimension = (value, dimension)=>typeof value === 'string' && value.endsWith('%') ? parseFloat(value) / 100 * dimension : +value;
-/**
- * Calls `fn` with the given `args` in the scope defined by `thisArg` and returns the
- * value returned by `fn`. If `fn` is not a function, this method returns undefined.
- * @param fn - The function to call.
- * @param args - The arguments with which `fn` should be called.
- * @param [thisArg] - The value of `this` provided for the call to `fn`.
- */ function callback(fn, args, thisArg) {
+ function callback(fn, args, thisArg) {
     if (fn && typeof fn.call === 'function') return fn.apply(thisArg, args);
 }
 function each(loopable, fn, thisArg, reverse) {
@@ -11437,12 +11298,7 @@ function each(loopable, fn, thisArg, reverse) {
         for(i = 0; i < len; i++)fn.call(thisArg, loopable[keys[i]], keys[i]);
     }
 }
-/**
- * Returns true if the `a0` and `a1` arrays have the same content, else returns false.
- * @param a0 - The array to compare
- * @param a1 - The array to compare
- * @private
- */ function _elementsEqual(a0, a1) {
+ function _elementsEqual(a0, a1) {
     let i, ilen, v0, v1;
     if (!a0 || !a1 || a0.length !== a1.length) return false;
     for(i = 0, ilen = a0.length; i < ilen; ++i){
@@ -11452,10 +11308,7 @@ function each(loopable, fn, thisArg, reverse) {
     }
     return true;
 }
-/**
- * Returns a deep copy of `source` without keeping references on objects and arrays.
- * @param source - The value to clone.
- */ function clone(source) {
+ function clone(source) {
     if (isArray(source)) return source.map(clone);
     if (isObject(source)) {
         const target = Object.create(null);
@@ -11474,15 +11327,11 @@ function isValidKey(key) {
         'constructor'
     ].indexOf(key) === -1;
 }
-/**
- * The default merger when Chart.helpers.merge is called without merger option.
- * Note(SB): also used by mergeConfig and mergeScaleConfig as fallback.
- * @private
- */ function _merger(key, target, source, options) {
+ function _merger(key, target, source, options) {
     if (!isValidKey(key)) return;
     const tval = target[key];
     const sval = source[key];
-    if (isObject(tval) && isObject(sval)) // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    if (isObject(tval) && isObject(sval)) 
     merge(tval, sval, options);
     else target[key] = clone(sval);
 }
@@ -11504,29 +11353,24 @@ function merge(target, source, options) {
     return target;
 }
 function mergeIf(target, source) {
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    
     return merge(target, source, {
         merger: _mergerIf
     });
 }
-/**
- * Merges source[key] in target[key] only if target[key] is undefined.
- * @private
- */ function _mergerIf(key, target, source) {
+ function _mergerIf(key, target, source) {
     if (!isValidKey(key)) return;
     const tval = target[key];
     const sval = source[key];
     if (isObject(tval) && isObject(sval)) mergeIf(tval, sval);
     else if (!Object.prototype.hasOwnProperty.call(target, key)) target[key] = clone(sval);
 }
-/**
- * @private
- */ function _deprecated(scope, value, previous, current) {
+ function _deprecated(scope, value, previous, current) {
     if (value !== undefined) console.warn(scope + ': "' + previous + '" is deprecated. Please use "' + current + '" instead');
 }
-// resolveObjectKey resolver cache
+
 const keyResolvers = {
-    // Chart.helpers.core resolveObjectKey should resolve empty key to root object
+    
     '': (v)=>v,
     // default resolvers
     x: (o)=>o.x,
@@ -11569,7 +11413,7 @@ function resolveObjectKey(obj, key) {
 }
 const defined = (value)=>typeof value !== 'undefined';
 const isFunction = (value)=>typeof value === 'function';
-// Adapted from https://stackoverflow.com/questions/31128855/comparing-ecma6-sets-for-equality#31129384
+
 const setsEqual = (a, b)=>{
     if (a.size !== b.size) return false;
     for (const item of a){
@@ -11577,16 +11421,10 @@ const setsEqual = (a, b)=>{
     }
     return true;
 };
-/**
- * @param e - The event
- * @private
- */ function _isClickEvent(e) {
+ function _isClickEvent(e) {
     return e.type === 'mouseup' || e.type === 'click' || e.type === 'contextmenu';
 }
-/**
- * @alias Chart.helpers.math
- * @namespace
- */ const PI = Math.PI;
+ const PI = Math.PI;
 const TAU = 2 * PI;
 const PITAU = TAU + PI;
 const INFINITY = Number.POSITIVE_INFINITY;
@@ -11599,9 +11437,7 @@ const sign = Math.sign;
 function almostEquals(x, y, epsilon) {
     return Math.abs(x - y) < epsilon;
 }
-/**
- * Implementation of the nice number algorithm used in determining where axis labels will go
- */ function niceNum(range) {
+ function niceNum(range) {
     const roundedRange = Math.round(range);
     range = almostEquals(range, roundedRange, range / 1000) ? roundedRange : range;
     const niceRange = Math.pow(10, Math.floor(log10(range)));
@@ -11609,10 +11445,7 @@ function almostEquals(x, y, epsilon) {
     const niceFraction = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
     return niceFraction * niceRange;
 }
-/**
- * Returns an array of factors sorted from 1 to sqrt(value)
- * @private
- */ function _factorize(value) {
+ function _factorize(value) {
     const result = [];
     const sqrt = Math.sqrt(value);
     let i;
@@ -11624,9 +11457,7 @@ function almostEquals(x, y, epsilon) {
     result.sort((a, b)=>a - b).pop();
     return result;
 }
-/**
- * Verifies that attempting to coerce n to string or number won't throw a TypeError.
- */ function isNonPrimitive(n) {
+ function isNonPrimitive(n) {
     return typeof n === 'symbol' || typeof n === 'object' && n !== null && !(Symbol.toPrimitive in n || 'toString' in n || 'valueOf' in n);
 }
 function isNumber(n) {
@@ -11636,9 +11467,7 @@ function almostWhole(x, epsilon) {
     const rounded = Math.round(x);
     return rounded - epsilon <= x && rounded + epsilon >= x;
 }
-/**
- * @private
- */ function _setMinAndMaxByKey(array, target, property) {
+ function _setMinAndMaxByKey(array, target, property) {
     let i, ilen, value;
     for(i = 0, ilen = array.length; i < ilen; i++){
         value = array[i][property];
@@ -11654,13 +11483,7 @@ function toRadians(degrees) {
 function toDegrees(radians) {
     return radians * (180 / PI);
 }
-/**
- * Returns the number of decimal places
- * i.e. the number of digits after the decimal point, of the value of this Number.
- * @param x - A number.
- * @returns The number of decimal places.
- * @private
- */ function _decimalPlaces(x) {
+ function _decimalPlaces(x) {
     if (!isNumberFinite(x)) return;
     let e = 1;
     let p = 0;
@@ -11670,13 +11493,13 @@ function toDegrees(radians) {
     }
     return p;
 }
-// Gets the angle from vertical upright to the point about a centre.
+
 function getAngleFromPoint(centrePoint, anglePoint) {
     const distanceFromXCenter = anglePoint.x - centrePoint.x;
     const distanceFromYCenter = anglePoint.y - centrePoint.y;
     const radialDistanceFromCenter = Math.sqrt(distanceFromXCenter * distanceFromXCenter + distanceFromYCenter * distanceFromYCenter);
     let angle = Math.atan2(distanceFromYCenter, distanceFromXCenter);
-    if (angle < -0.5 * PI) angle += TAU; // make sure the returned angle is in the range of (-PI/2, 3PI/2]
+    if (angle < -0.5 * PI) angle += TAU; 
     return {
         angle,
         distance: radialDistanceFromCenter
@@ -11685,21 +11508,13 @@ function getAngleFromPoint(centrePoint, anglePoint) {
 function distanceBetweenPoints(pt1, pt2) {
     return Math.sqrt(Math.pow(pt2.x - pt1.x, 2) + Math.pow(pt2.y - pt1.y, 2));
 }
-/**
- * Shortest distance between angles, in either direction.
- * @private
- */ function _angleDiff(a, b) {
+ function _angleDiff(a, b) {
     return (a - b + PITAU) % TAU - PI;
 }
-/**
- * Normalize angle to be between 0 and 2*PI
- * @private
- */ function _normalizeAngle(a) {
+ function _normalizeAngle(a) {
     return (a % TAU + TAU) % TAU;
 }
-/**
- * @private
- */ function _angleBetween(angle, start, end, sameAngleIsFullCircle) {
+ function _angleBetween(angle, start, end, sameAngleIsFullCircle) {
     const a = _normalizeAngle(angle);
     const s = _normalizeAngle(start);
     const e = _normalizeAngle(end);
@@ -11709,28 +11524,13 @@ function distanceBetweenPoints(pt1, pt2) {
     const endToAngle = _normalizeAngle(a - e);
     return a === s || a === e || sameAngleIsFullCircle && s === e || angleToStart > angleToEnd && startToAngle < endToAngle;
 }
-/**
- * Limit `value` between `min` and `max`
- * @param value
- * @param min
- * @param max
- * @private
- */ function _limitValue(value, min, max) {
+ function _limitValue(value, min, max) {
     return Math.max(min, Math.min(max, value));
 }
-/**
- * @param {number} value
- * @private
- */ function _int16Range(value) {
+ function _int16Range(value) {
     return _limitValue(value, -32768, 32767);
 }
-/**
- * @param value
- * @param start
- * @param end
- * @param [epsilon]
- * @private
- */ function _isBetween(value, start, end, epsilon = 1e-6) {
+ function _isBetween(value, start, end, epsilon = 1e-6) {
     return value >= Math.min(start, end) - epsilon && value <= Math.max(start, end) + epsilon;
 }
 function _lookup(table, value, cmp) {
@@ -11748,31 +11548,12 @@ function _lookup(table, value, cmp) {
         hi
     };
 }
-/**
- * Binary search
- * @param table - the table search. must be sorted!
- * @param key - property name for the value in each entry
- * @param value - value to find
- * @param last - lookup last index
- * @private
- */ const _lookupByKey = (table, key, value, last)=>_lookup(table, value, last ? (index)=>{
+ const _lookupByKey = (table, key, value, last)=>_lookup(table, value, last ? (index)=>{
         const ti = table[index][key];
         return ti < value || ti === value && table[index + 1][key] === value;
     } : (index)=>table[index][key] < value);
-/**
- * Reverse binary search
- * @param table - the table search. must be sorted!
- * @param key - property name for the value in each entry
- * @param value - value to find
- * @private
- */ const _rlookupByKey = (table, key, value)=>_lookup(table, value, (index)=>table[index][key] >= value);
-/**
- * Return subset of `values` between `min` and `max` inclusive.
- * Values are assumed to be in sorted order.
- * @param values - sorted array of values
- * @param min - min value
- * @param max - max value
- */ function _filterBetween(values, min, max) {
+ const _rlookupByKey = (table, key, value)=>_lookup(table, value, (index)=>table[index][key] >= value);
+ function _filterBetween(values, min, max) {
     let start = 0;
     let end = values.length;
     while(start < end && values[start] < min)start++;
@@ -11828,9 +11609,7 @@ function unlistenArrayEvents(array, listener) {
     });
     delete array._chartjs;
 }
-/**
- * @param items
- */ function _arrayUnique(items) {
+ function _arrayUnique(items) {
     const set = new Set(items);
     if (set.size === items.length) return items;
     return Array.from(set);
@@ -11838,22 +11617,17 @@ function unlistenArrayEvents(array, listener) {
 function fontString(pixelSize, fontStyle, fontFamily) {
     return fontStyle + ' ' + pixelSize + 'px ' + fontFamily;
 }
-/**
-* Request animation polyfill
-*/ const requestAnimFrame = function() {
+ const requestAnimFrame = function() {
     if (typeof window === 'undefined') return function(callback) {
         return callback();
     };
     return window.requestAnimationFrame;
 }();
-/**
- * Throttles calling `fn` once per animation frame
- * Latest arguments are used on the actual call
- */ function throttled(fn, thisArg) {
+ function throttled(fn, thisArg) {
     let argsToUse = [];
     let ticking = false;
     return function(...args) {
-        // Save the args for use later
+        
         argsToUse = args;
         if (!ticking) {
             ticking = true;
@@ -11864,9 +11638,7 @@ function fontString(pixelSize, fontStyle, fontFamily) {
         }
     };
 }
-/**
- * Debounces calling `fn` for `delay` ms
- */ function debounce(fn, delay) {
+ function debounce(fn, delay) {
     let timeout;
     return function(...args) {
         if (delay) {
@@ -11876,25 +11648,13 @@ function fontString(pixelSize, fontStyle, fontFamily) {
         return delay;
     };
 }
-/**
- * Converts 'start' to 'left', 'end' to 'right' and others to 'center'
- * @private
- */ const _toLeftRightCenter = (align)=>align === 'start' ? 'left' : align === 'end' ? 'right' : 'center';
-/**
- * Returns `start`, `end` or `(start + end) / 2` depending on `align`. Defaults to `center`
- * @private
- */ const _alignStartEnd = (align, start, end)=>align === 'start' ? start : align === 'end' ? end : (start + end) / 2;
-/**
- * Returns `left`, `right` or `(left + right) / 2` depending on `align`. Defaults to `left`
- * @private
- */ const _textX = (align, left, right, rtl)=>{
+ const _toLeftRightCenter = (align)=>align === 'start' ? 'left' : align === 'end' ? 'right' : 'center';
+ const _alignStartEnd = (align, start, end)=>align === 'start' ? start : align === 'end' ? end : (start + end) / 2;
+ const _textX = (align, left, right, rtl)=>{
     const check = rtl ? 'left' : 'right';
     return align === check ? right : align === 'center' ? (left + right) / 2 : left;
 };
-/**
- * Return start and count of visible points.
- * @private
- */ function _getStartAndCountOfVisiblePoints(meta, points, animationsDisabled) {
+ function _getStartAndCountOfVisiblePoints(meta, points, animationsDisabled) {
     const pointCount = points.length;
     let start = 0;
     let count = pointCount;
@@ -11925,12 +11685,7 @@ function fontString(pixelSize, fontStyle, fontFamily) {
         count
     };
 }
-/**
- * Checks if the scale ranges have changed.
- * @param {object} meta - dataset meta.
- * @returns {boolean}
- * @private
- */ function _scaleRangesChanged(meta) {
+ function _scaleRangesChanged(meta) {
     const { xScale, yScale, _scaleRanges } = meta;
     const newRanges = {
         xmin: xScale.min,
@@ -11949,11 +11704,7 @@ function fontString(pixelSize, fontStyle, fontFamily) {
 const atEdge = (t)=>t === 0 || t === 1;
 const elasticIn = (t, s, p)=>-(Math.pow(2, 10 * (t -= 1)) * Math.sin((t - s) * TAU / p));
 const elasticOut = (t, s, p)=>Math.pow(2, -10 * t) * Math.sin((t - s) * TAU / p) + 1;
-/**
- * Easing functions adapted from Robert Penner's easing equations.
- * @namespace Chart.helpers.easing.effects
- * @see http://www.robertpenner.com/easing/
- */ const effects = {
+ const effects = {
     linear: (t)=>t,
     easeInQuad: (t)=>t * t,
     easeOutQuad: (t)=>-t * (t - 2),
@@ -12339,7 +12090,7 @@ class Defaults {
         appliers.forEach((apply)=>apply(this));
     }
 }
-var defaults = /* #__PURE__ */ new Defaults({
+var defaults =  new Defaults({
     _scriptable: (name)=>!name.startsWith('on'),
     _indexable: (name)=>name !== 'events',
     hover: {
@@ -12354,12 +12105,7 @@ var defaults = /* #__PURE__ */ new Defaults({
     applyLayoutsDefaults,
     applyScaleDefaults
 ]);
-/**
- * Converts the given font object into a CSS font string.
- * @param font - A font object.
- * @return The CSS font string. See https://developer.mozilla.org/en-US/docs/Web/CSS/font
- * @private
- */ function toFontString(font) {
+ function toFontString(font) {
     if (!font || isNullOrUndef(font.size) || isNullOrUndef(font.family)) return null;
     return (font.style ? font.style + ' ' : '') + (font.weight ? font.weight + ' ' : '') + font.size + 'px ' + font.family;
 }
@@ -12429,17 +12175,17 @@ function _longestText(ctx, font, arrayOfThings, cache) {
     if (!ctx && !canvas) return;
     ctx = ctx || canvas.getContext('2d');
     ctx.save();
-    // canvas.width and canvas.height do not consider the canvas transform,
-    // while clearRect does
+    
+    
     ctx.resetTransform();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.restore();
 }
 function drawPoint(ctx, options, x, y) {
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    
     drawPointLegend(ctx, options, x, y, null);
 }
-// eslint-disable-next-line complexity
+
 function drawPointLegend(ctx, options, x, y, w) {
     let type, xOffset, yOffset, size, cornerRadius, width, xOffsetW, yOffsetW;
     const style = options.pointStyle;
@@ -12460,7 +12206,7 @@ function drawPointLegend(ctx, options, x, y, w) {
     if (isNaN(radius) || radius <= 0) return;
     ctx.beginPath();
     switch(style){
-        // Default includes circle
+        
         default:
             if (w) ctx.ellipse(x, y, w / 2, radius, 0, 0, TAU);
             else ctx.arc(x, y, radius, 0, TAU);
@@ -12476,13 +12222,13 @@ function drawPointLegend(ctx, options, x, y, w) {
             ctx.closePath();
             break;
         case 'rectRounded':
-            // NOTE: the rounded rect implementation changed to use `arc` instead of
-            // `quadraticCurveTo` since it generates better results when rect is
-            // almost a circle. 0.516 (instead of 0.5) produces results with visually
-            // closer proportion to the previous impl and it is inscribed in the
-            // circle with `radius`. For more details, see the following PRs:
-            // https://github.com/chartjs/Chart.js/issues/5597
-            // https://github.com/chartjs/Chart.js/issues/5858
+            
+            
+            
+            
+            
+            
+            
             cornerRadius = radius * 0.516;
             size = radius - cornerRadius;
             xOffset = Math.cos(rad + QUARTER_PI) * size;
@@ -12503,7 +12249,7 @@ function drawPointLegend(ctx, options, x, y, w) {
                 break;
             }
             rad += QUARTER_PI;
-        /* falls through */ case 'rectRot':
+         case 'rectRot':
             xOffsetW = Math.cos(rad) * (w ? w / 2 : radius);
             xOffset = Math.cos(rad) * radius;
             yOffset = Math.sin(rad) * radius;
@@ -12516,7 +12262,7 @@ function drawPointLegend(ctx, options, x, y, w) {
             break;
         case 'crossRot':
             rad += QUARTER_PI;
-        /* falls through */ case 'cross':
+         case 'cross':
             xOffsetW = Math.cos(rad) * (w ? w / 2 : radius);
             xOffset = Math.cos(rad) * radius;
             yOffset = Math.sin(rad) * radius;
@@ -12562,14 +12308,8 @@ function drawPointLegend(ctx, options, x, y, w) {
     ctx.fill();
     if (options.borderWidth > 0) ctx.stroke();
 }
-/**
- * Returns true if the point is inside the rectangle
- * @param point - The point to test
- * @param area - The rectangle
- * @param margin - allowed margin
- * @private
- */ function _isPointInArea(point, area, margin) {
-    margin = margin || 0.5; // margin - default is to match rounded decimals
+ function _isPointInArea(point, area, margin) {
+    margin = margin || 0.5; 
     return !area || point && point.x > area.left - margin && point.x < area.right + margin && point.y > area.top - margin && point.y < area.bottom + margin;
 }
 function clipArea(ctx, area) {
@@ -12581,9 +12321,7 @@ function clipArea(ctx, area) {
 function unclipArea(ctx) {
     ctx.restore();
 }
-/**
- * @private
- */ function _steppedLineTo(ctx, previous, target, flip, mode) {
+ function _steppedLineTo(ctx, previous, target, flip, mode) {
     if (!previous) return ctx.lineTo(target.x, target.y);
     if (mode === 'middle') {
         const midpoint = (previous.x + target.x) / 2.0;
@@ -12593,9 +12331,7 @@ function unclipArea(ctx) {
     else ctx.lineTo(target.x, previous.y);
     ctx.lineTo(target.x, target.y);
 }
-/**
- * @private
- */ function _bezierCurveTo(ctx, previous, target, flip) {
+ function _bezierCurveTo(ctx, previous, target, flip) {
     if (!previous) return ctx.lineTo(target.x, target.y);
     ctx.bezierCurveTo(flip ? previous.cp1x : previous.cp2x, flip ? previous.cp1y : previous.cp2y, flip ? target.cp2x : target.cp1x, flip ? target.cp2y : target.cp1y, target.x, target.y);
 }
@@ -12608,13 +12344,7 @@ function setRenderOpts(ctx, opts) {
 }
 function decorateText(ctx, x, y, line, opts) {
     if (opts.strikethrough || opts.underline) {
-        /**
-     * Now that IE11 support has been dropped, we can use more
-     * of the TextMetrics object. The actual bounding boxes
-     * are unflagged in Chrome, Firefox, Edge, and Safari so they
-     * can be safely used.
-     * See https://developer.mozilla.org/en-US/docs/Web/API/TextMetrics#Browser_compatibility
-     */ const metrics = ctx.measureText(line);
+         const metrics = ctx.measureText(line);
         const left = x - metrics.actualBoundingBoxLeft;
         const right = x + metrics.actualBoundingBoxRight;
         const top = y - metrics.actualBoundingBoxAscent;
@@ -12634,9 +12364,7 @@ function drawBackdrop(ctx, opts) {
     ctx.fillRect(opts.left, opts.top, opts.width, opts.height);
     ctx.fillStyle = oldColor;
 }
-/**
- * Render text onto the canvas
- */ function renderText(ctx, text, x, y, font, opts = {}) {
+ function renderText(ctx, text, x, y, font, opts = {}) {
     const lines = isArray(text) ? text : [
         text
     ];
@@ -12692,7 +12420,7 @@ const FONT_STYLE = /^(normal|italic|initial|inherit|unset|(oblique( -?[0-9]?[0-9
  * @param value - The lineHeight to parse (eg. 1.6, '14px', '75%', '1.6em').
  * @param size - The font size (in pixels) used to resolve relative `value`.
  * @returns The effective line height in pixels (size * 1.2 if value is invalid).
- * @see https://developer.mozilla.org/en-US/docs/Web/CSS/line-height
+ * @see https:
  * @since 2.7.0
  */ function toLineHeight(value, size) {
     const matches = ('' + value).match(LINE_HEIGHT);
@@ -12716,14 +12444,7 @@ function _readValueToProps(value, props) {
     for (const prop of keys)ret[prop] = numberOrZero(read(prop));
     return ret;
 }
-/**
- * Converts the given value into a TRBL object.
- * @param value - If a number, set the value to all TRBL component,
- *  else, if an object, use defined properties and sets undefined ones to 0.
- *  x / y are shorthands for same value for left/right and top/bottom.
- * @returns The padding values (top, right, bottom, left)
- * @since 3.0.0
- */ function toTRBL(value) {
+ function toTRBL(value) {
     return _readValueToProps(value, {
         top: 'y',
         right: 'x',
@@ -12731,13 +12452,7 @@ function _readValueToProps(value, props) {
         left: 'x'
     });
 }
-/**
- * Converts the given value into a TRBL corners object (similar with css border-radius).
- * @param value - If a number, set the value to all TRBL corner components,
- *  else, if an object, use defined properties and sets undefined ones to 0.
- * @returns The TRBL corner values (topLeft, topRight, bottomLeft, bottomRight)
- * @since 3.0.0
- */ function toTRBLCorners(value) {
+ function toTRBLCorners(value) {
     return _readValueToProps(value, [
         'topLeft',
         'topRight',
@@ -12745,26 +12460,13 @@ function _readValueToProps(value, props) {
         'bottomRight'
     ]);
 }
-/**
- * Converts the given value into a padding object with pre-computed width/height.
- * @param value - If a number, set the value to all TRBL component,
- *  else, if an object, use defined properties and sets undefined ones to 0.
- *  x / y are shorthands for same value for left/right and top/bottom.
- * @returns The padding values (top, right, bottom, left, width, height)
- * @since 2.7.0
- */ function toPadding(value) {
+ function toPadding(value) {
     const obj = toTRBL(value);
     obj.width = obj.left + obj.right;
     obj.height = obj.top + obj.bottom;
     return obj;
 }
-/**
- * Parses font options and returns the font object.
- * @param options - A object that contains font options to be parsed.
- * @param fallback - A object that contains fallback font options.
- * @return The font object.
- * @private
- */ function toFont(options, fallback) {
+ function toFont(options, fallback) {
     options = options || {};
     fallback = fallback || defaults.font;
     let size = valueOrDefault(options.size, fallback.size);
@@ -12815,12 +12517,7 @@ function _readValueToProps(value, props) {
         }
     }
 }
-/**
- * @param minmax
- * @param grace
- * @param beginAtZero
- * @private
- */ function _addGrace(minmax, grace, beginAtZero) {
+ function _addGrace(minmax, grace, beginAtZero) {
     const { min, max } = minmax;
     const change = toDimension(grace, (max - min) / 2);
     const keepZero = (value, add)=>beginAtZero && value === 0 ? 0 : value + add;
@@ -12832,16 +12529,7 @@ function _readValueToProps(value, props) {
 function createContext(parentContext, context) {
     return Object.assign(Object.create(parentContext), context);
 }
-/**
- * Creates a Proxy for resolving raw values for options.
- * @param scopes - The option scopes to look for values, in resolution order
- * @param prefixes - The prefixes for values, in resolution order.
- * @param rootScopes - The root option scopes
- * @param fallback - Parent scopes fallback
- * @param getTarget - callback for getting the target for changed values
- * @returns Proxy
- * @private
- */ function _createResolver(scopes, prefixes = [
+ function _createResolver(scopes, prefixes = [
     ''
 ], rootScopes, fallback, getTarget = ()=>scopes[0]) {
     const finalRootScopes = rootScopes || scopes;
@@ -12859,58 +12547,36 @@ function createContext(parentContext, context) {
             ], prefixes, finalRootScopes, fallback)
     };
     return new Proxy(cache, {
-        /**
-     * A trap for the delete operator.
-     */ deleteProperty (target, prop) {
-            delete target[prop]; // remove from cache
-            delete target._keys; // remove cached keys
-            delete scopes[0][prop]; // remove from top level scope
+         deleteProperty (target, prop) {
+            delete target[prop]; 
+            delete target._keys; 
+            delete scopes[0][prop]; 
             return true;
         },
-        /**
-     * A trap for getting property values.
-     */ get (target, prop) {
+         get (target, prop) {
             return _cached(target, prop, ()=>_resolveWithPrefixes(prop, prefixes, scopes, target));
         },
-        /**
-     * A trap for Object.getOwnPropertyDescriptor.
-     * Also used by Object.hasOwnProperty.
-     */ getOwnPropertyDescriptor (target, prop) {
+         getOwnPropertyDescriptor (target, prop) {
             return Reflect.getOwnPropertyDescriptor(target._scopes[0], prop);
         },
-        /**
-     * A trap for Object.getPrototypeOf.
-     */ getPrototypeOf () {
+         getPrototypeOf () {
             return Reflect.getPrototypeOf(scopes[0]);
         },
-        /**
-     * A trap for the in operator.
-     */ has (target, prop) {
+         has (target, prop) {
             return getKeysFromAllScopes(target).includes(prop);
         },
-        /**
-     * A trap for Object.getOwnPropertyNames and Object.getOwnPropertySymbols.
-     */ ownKeys (target) {
+         ownKeys (target) {
             return getKeysFromAllScopes(target);
         },
-        /**
-     * A trap for setting property values.
-     */ set (target, prop, value) {
+         set (target, prop, value) {
             const storage = target._storage || (target._storage = getTarget());
-            target[prop] = storage[prop] = value; // set to top level scope + cache
-            delete target._keys; // remove cached keys
+            target[prop] = storage[prop] = value; 
+            delete target._keys; 
             return true;
         }
     });
 }
-/**
- * Returns an Proxy for resolving option values with context.
- * @param proxy - The Proxy returned by `_createResolver`
- * @param context - Context object for scriptable/indexable options
- * @param subProxy - The proxy provided for scriptable options
- * @param descriptorDefaults - Defaults for descriptors
- * @private
- */ function _attachContext(proxy, context, subProxy, descriptorDefaults) {
+ function _attachContext(proxy, context, subProxy, descriptorDefaults) {
     const cache = {
         _cacheable: false,
         _proxy: proxy,
@@ -12922,54 +12588,37 @@ function createContext(parentContext, context) {
         override: (scope)=>_attachContext(proxy.override(scope), context, subProxy, descriptorDefaults)
     };
     return new Proxy(cache, {
-        /**
-     * A trap for the delete operator.
-     */ deleteProperty (target, prop) {
-            delete target[prop]; // remove from cache
-            delete proxy[prop]; // remove from proxy
+         deleteProperty (target, prop) {
+            delete target[prop]; 
+            delete proxy[prop]; 
             return true;
         },
-        /**
-     * A trap for getting property values.
-     */ get (target, prop, receiver) {
+         get (target, prop, receiver) {
             return _cached(target, prop, ()=>_resolveWithContext(target, prop, receiver));
         },
-        /**
-     * A trap for Object.getOwnPropertyDescriptor.
-     * Also used by Object.hasOwnProperty.
-     */ getOwnPropertyDescriptor (target, prop) {
+         getOwnPropertyDescriptor (target, prop) {
             return target._descriptors.allKeys ? Reflect.has(proxy, prop) ? {
                 enumerable: true,
                 configurable: true
             } : undefined : Reflect.getOwnPropertyDescriptor(proxy, prop);
         },
-        /**
-     * A trap for Object.getPrototypeOf.
-     */ getPrototypeOf () {
+         getPrototypeOf () {
             return Reflect.getPrototypeOf(proxy);
         },
-        /**
-     * A trap for the in operator.
-     */ has (target, prop) {
+         has (target, prop) {
             return Reflect.has(proxy, prop);
         },
-        /**
-     * A trap for Object.getOwnPropertyNames and Object.getOwnPropertySymbols.
-     */ ownKeys () {
+         ownKeys () {
             return Reflect.ownKeys(proxy);
         },
-        /**
-     * A trap for setting property values.
-     */ set (target, prop, value) {
-            proxy[prop] = value; // set to proxy
-            delete target[prop]; // remove from cache
+         set (target, prop, value) {
+            proxy[prop] = value; 
+            delete target[prop]; 
             return true;
         }
     });
 }
-/**
- * @private
- */ function _descriptors(proxy, defaults = {
+ function _descriptors(proxy, defaults = {
     scriptable: true,
     indexable: true
 }) {
@@ -12987,17 +12636,17 @@ const needsSubResolver = (prop, value)=>isObject(value) && prop !== 'adapters' &
 function _cached(target, prop, resolve) {
     if (Object.prototype.hasOwnProperty.call(target, prop) || prop === 'constructor') return target[prop];
     const value = resolve();
-    // cache the resolved value
+    
     target[prop] = value;
     return value;
 }
 function _resolveWithContext(target, prop, receiver) {
     const { _proxy, _context, _subProxy, _descriptors: descriptors } = target;
-    let value = _proxy[prop]; // resolve from proxy
-    // resolve with context
+    let value = _proxy[prop]; 
+    
     if (isFunction(value) && descriptors.isScriptable(prop)) value = _resolveScriptable(prop, value, target, receiver);
     if (isArray(value) && value.length) value = _resolveArray(prop, value, target, descriptors.isIndexable);
-    if (needsSubResolver(prop, value)) // if the resolved value is an object, create a sub resolver for it
+    if (needsSubResolver(prop, value)) 
     value = _attachContext(value, _context, _subProxy && _subProxy[prop], descriptors);
     return value;
 }
@@ -13007,7 +12656,7 @@ function _resolveScriptable(prop, getValue, target, receiver) {
     _stack.add(prop);
     let value = getValue(_context, _subProxy || receiver);
     _stack.delete(prop);
-    if (needsSubResolver(prop, value)) // When scriptable option returns an object, create a resolver on that.
+    if (needsSubResolver(prop, value)) 
     value = createSubResolver(_proxy._scopes, _proxy, prop, value);
     return value;
 }
@@ -13015,7 +12664,7 @@ function _resolveArray(prop, value, target, isIndexable) {
     const { _proxy, _context, _subProxy, _descriptors: descriptors } = target;
     if (typeof _context.index !== 'undefined' && isIndexable(prop)) return value[_context.index % value.length];
     else if (isObject(value[0])) {
-        // Array of objects, return array or resolvers
+        
         const arr = value;
         const scopes = _proxy._scopes.filter((s)=>s !== arr);
         value = [];
@@ -13036,11 +12685,11 @@ function addScopes(set, parentScopes, key, parentFallback, value) {
         if (scope) {
             set.add(scope);
             const fallback = resolveFallback(scope._fallback, key, value);
-            if (typeof fallback !== 'undefined' && fallback !== key && fallback !== parentFallback) // When we reach the descriptor that defines a new _fallback, return that.
-            // The fallback will resume to that new scope.
+            if (typeof fallback !== 'undefined' && fallback !== key && fallback !== parentFallback) 
+            
             return fallback;
-        } else if (scope === false && typeof parentFallback !== 'undefined' && key !== parentFallback) // Fallback to `false` results to `false`, when falling back to different key.
-        // For example `interaction` from `hover` or `plugins.tooltip` and `animation` from `animations`
+        } else if (scope === false && typeof parentFallback !== 'undefined' && key !== parentFallback) 
+        
         return null;
     }
     return false;
@@ -13118,9 +12767,9 @@ const EPSILON = Number.EPSILON || 1e-14;
 const getPoint = (points, i)=>i < points.length && !points[i].skip && points[i];
 const getValueAxis = (indexAxis)=>indexAxis === 'x' ? 'y' : 'x';
 function splineCurve(firstPoint, middlePoint, afterPoint, t) {
-    // Props to Rob Spencer at scaled innovation for his post on splining between points
-    // http://scaledinnovation.com/analytics/splines/aboutSplines.html
-    // This function must also respect "skipped" points
+    
+    
+    
     const previous = firstPoint.skip ? middlePoint : firstPoint;
     const current = middlePoint;
     const next = afterPoint.skip ? middlePoint : afterPoint;
@@ -13128,10 +12777,10 @@ function splineCurve(firstPoint, middlePoint, afterPoint, t) {
     const d12 = distanceBetweenPoints(next, current);
     let s01 = d01 / (d01 + d12);
     let s12 = d12 / (d01 + d12);
-    // If all points are the same, s01 & s02 will be inf
+    
     s01 = isNaN(s01) ? 0 : s01;
     s12 = isNaN(s12) ? 0 : s12;
-    const fa = t * s01; // scaling factor for triangle Ta
+    const fa = t * s01; 
     const fb = t * s12;
     return {
         previous: {
@@ -13144,9 +12793,7 @@ function splineCurve(firstPoint, middlePoint, afterPoint, t) {
         }
     };
 }
-/**
- * Adjust tangents to ensure monotonic properties
- */ function monotoneAdjust(points, deltaK, mK) {
+ function monotoneAdjust(points, deltaK, mK) {
     const pointsLen = points.length;
     let alphaK, betaK, tauK, squaredMagnitude, pointCurrent;
     let pointAfter = getPoint(points, 0);
@@ -13191,17 +12838,12 @@ function monotoneCompute(points, mK, indexAxis = 'x') {
         }
     }
 }
-/**
- * This function calculates Bézier control points in a similar way than |splineCurve|,
- * but preserves monotonicity of the provided data and ensures no local extremums are added
- * between the dataset discrete points due to the interpolation.
- * See : https://en.wikipedia.org/wiki/Monotone_cubic_interpolation
- */ function splineCurveMonotone(points, indexAxis = 'x') {
+ function splineCurveMonotone(points, indexAxis = 'x') {
     const valueAxis = getValueAxis(indexAxis);
     const pointsLen = points.length;
     const deltaK = Array(pointsLen).fill(0);
     const mK = Array(pointsLen);
-    // Calculate slopes (deltaK) and initialize tangents (mK)
+    
     let i, pointBefore, pointCurrent;
     let pointAfter = getPoint(points, 0);
     for(i = 0; i < pointsLen; ++i){
@@ -13211,7 +12853,7 @@ function monotoneCompute(points, mK, indexAxis = 'x') {
         if (!pointCurrent) continue;
         if (pointAfter) {
             const slopeDelta = pointAfter[indexAxis] - pointCurrent[indexAxis];
-            // In the case of two points that appear at the same x pixel, slopeDeltaX is 0
+            
             deltaK[i] = slopeDelta !== 0 ? (pointAfter[valueAxis] - pointCurrent[valueAxis]) / slopeDelta : 0;
         }
         mK[i] = !pointBefore ? deltaK[i] : !pointAfter ? deltaK[i - 1] : sign(deltaK[i - 1]) !== sign(deltaK[i]) ? 0 : (deltaK[i - 1] + deltaK[i]) / 2;
@@ -13241,11 +12883,9 @@ function capBezierPoints(points, area) {
         }
     }
 }
-/**
- * @private
- */ function _updateBezierControlPoints(points, options, area, loop, indexAxis) {
+ function _updateBezierControlPoints(points, options, area, loop, indexAxis) {
     let i, ilen, point, controlPoints;
-    // Only consider points that are drawn in case the spanGaps option is used
+    
     if (options.spanGaps) points = points.filter((pt)=>!pt.skip);
     if (options.cubicInterpolationMode === 'monotone') splineCurveMonotone(points, indexAxis);
     else {
@@ -13262,26 +12902,19 @@ function capBezierPoints(points, area) {
     }
     if (options.capBezierPoints) capBezierPoints(points, area);
 }
-/**
- * @private
- */ function _isDomSupported() {
+ function _isDomSupported() {
     return typeof window !== 'undefined' && typeof document !== 'undefined';
 }
-/**
- * @private
- */ function _getParentNode(domNode) {
+ function _getParentNode(domNode) {
     let parent = domNode.parentNode;
     if (parent && parent.toString() === '[object ShadowRoot]') parent = parent.host;
     return parent;
 }
-/**
- * convert max-width/max-height values that may be percentages into a number
- * @private
- */ function parseMaxStyle(styleValue, node, parentProperty) {
+ function parseMaxStyle(styleValue, node, parentProperty) {
     let valueInPixels;
     if (typeof styleValue === 'string') {
         valueInPixels = parseInt(styleValue, 10);
-        if (styleValue.indexOf('%') !== -1) // percentage * size in dimension
+        if (styleValue.indexOf('%') !== -1) 
         valueInPixels = valueInPixels / 100 * node.parentNode[parentProperty];
     } else valueInPixels = styleValue;
     return valueInPixels;
@@ -13366,7 +12999,7 @@ function getContainerSize(canvas, width, height) {
             width = canvas.clientWidth;
             height = canvas.clientHeight;
         } else {
-            const rect = container.getBoundingClientRect(); // this is the border box of the container
+            const rect = container.getBoundingClientRect(); 
             const containerStyle = getComputedStyle(container);
             const containerBorder = getPositionedStyle(containerStyle, 'border', 'width');
             const containerPadding = getPositionedStyle(containerStyle, 'padding');
@@ -13384,7 +13017,7 @@ function getContainerSize(canvas, width, height) {
     };
 }
 const round1 = (v)=>Math.round(v * 10) / 10;
-// eslint-disable-next-line complexity
+
 function getMaximumSize(canvas, bbWidth, bbHeight, aspectRatio) {
     const style = getComputedStyle(canvas);
     const margins = getPositionedStyle(style, 'margin');
@@ -13402,8 +13035,8 @@ function getMaximumSize(canvas, bbWidth, bbHeight, aspectRatio) {
     height = Math.max(0, aspectRatio ? width / aspectRatio : height - margins.height);
     width = round1(Math.min(width, maxWidth, containerSize.maxWidth));
     height = round1(Math.min(height, maxHeight, containerSize.maxHeight));
-    if (width && !height) // https://github.com/chartjs/Chart.js/issues/4659
-    // If the canvas has width, but no height, default to aspectRatio of 2 (canvas default)
+    if (width && !height) 
+    
     height = round1(width / 2);
     const maintainHeight = bbWidth !== undefined || bbHeight !== undefined;
     if (maintainHeight && aspectRatio && containerSize.height && height > containerSize.height) {
@@ -13415,21 +13048,16 @@ function getMaximumSize(canvas, bbWidth, bbHeight, aspectRatio) {
         height
     };
 }
-/**
- * @param chart
- * @param forceRatio
- * @param forceStyle
- * @returns True if the canvas context size or transformation has changed.
- */ function retinaScale(chart, forceRatio, forceStyle) {
+ function retinaScale(chart, forceRatio, forceStyle) {
     const pixelRatio = forceRatio || 1;
     const deviceHeight = round1(chart.height * pixelRatio);
     const deviceWidth = round1(chart.width * pixelRatio);
     chart.height = round1(chart.height);
     chart.width = round1(chart.width);
     const canvas = chart.canvas;
-    // If no style has been set on the canvas, the render size is used as display size,
-    // making the chart visually bigger, so let's enforce it to the "correct" values.
-    // See https://github.com/chartjs/Chart.js/issues/3575
+    
+    
+    
     if (canvas.style && (forceStyle || !canvas.style.height && !canvas.style.width)) {
         canvas.style.height = `${chart.height}px`;
         canvas.style.width = `${chart.width}px`;
@@ -13443,11 +13071,7 @@ function getMaximumSize(canvas, bbWidth, bbHeight, aspectRatio) {
     }
     return false;
 }
-/**
- * Detects support for options object argument in addEventListener.
- * https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#Safely_detecting_option_support
- * @private
- */ const supportsEventListenerOptions = function() {
+ const supportsEventListenerOptions = function() {
     let passiveSupported = false;
     try {
         const options = {
@@ -13461,42 +13085,28 @@ function getMaximumSize(canvas, bbWidth, bbHeight, aspectRatio) {
             window.removeEventListener('test', null, options);
         }
     } catch (e) {
-    // continue regardless of error
+    
     }
     return passiveSupported;
 }();
-/**
- * The "used" size is the final value of a dimension property after all calculations have
- * been performed. This method uses the computed style of `element` but returns undefined
- * if the computed style is not expressed in pixels. That can happen in some cases where
- * `element` has a size relative to its parent and this last one is not yet displayed,
- * for example because of `display: none` on a parent node.
- * @see https://developer.mozilla.org/en-US/docs/Web/CSS/used_value
- * @returns Size in pixels or undefined if unknown.
- */ function readUsedSize(element, property) {
+ function readUsedSize(element, property) {
     const value = getStyle(element, property);
     const matches = value && value.match(/^(\d+)(\.\d+)?px$/);
     return matches ? +matches[1] : undefined;
 }
-/**
- * @private
- */ function _pointInLine(p1, p2, t, mode) {
+ function _pointInLine(p1, p2, t, mode) {
     return {
         x: p1.x + t * (p2.x - p1.x),
         y: p1.y + t * (p2.y - p1.y)
     };
 }
-/**
- * @private
- */ function _steppedInterpolation(p1, p2, t, mode) {
+ function _steppedInterpolation(p1, p2, t, mode) {
     return {
         x: p1.x + t * (p2.x - p1.x),
         y: mode === 'middle' ? t < 0.5 ? p1.y : p2.y : mode === 'after' ? t < 1 ? p1.y : p2.y : t > 0 ? p2.y : p1.y
     };
 }
-/**
- * @private
- */ function _bezierInterpolation(p1, p2, t, mode) {
+ function _bezierInterpolation(p1, p2, t, mode) {
     const cp1 = {
         x: p1.cp2x,
         y: p1.cp2y
@@ -13831,12 +13441,7 @@ function getDatasetClipArea(chart, meta) {
 }
 
 },{"@kurkle/color":"jkZGG","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jkZGG":[function(require,module,exports,__globalThis) {
-/*!
- * @kurkle/color v0.3.4
- * https://github.com/kurkle/color#readme
- * (c) 2024 Jukka Kurkela
- * Released under the MIT License
- */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Color", ()=>Color);
 parcelHelpers.export(exports, "b2n", ()=>b2n);
@@ -14485,4 +14090,4 @@ module.exports = JSON.parse("{\"year\":\"2023\",\"datasensorreport\":[{\"institu
 
 },{}]},["hrMeO","kOjdj"], "kOjdj", "parcelRequire30ab", {})
 
-//# sourceMappingURL=UCP3.7290fbd3.js.map
+
